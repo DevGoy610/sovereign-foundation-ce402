@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sovereign Foundation · The Royal Atelier of CE 402 — House of Group 7</title>
+  <meta name="description" content="A royal audit of isolated-footing bearing capacity and settlement (IS 6403, IS 2131, IS 1904, IS 1498) — IIT Mandi CE 402, House of Group 7 (λ = 1.07).">
+  <meta name="theme-color" content="#07050f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315102b'/%3E%3Cpath d='M5 24 7 10l6 6 3-9 3 9 6-6 2 14z' fill='%23e2b94f'/%3E%3Crect x='5' y='25' width='22' height='3' fill='%23a9812a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Third-party libraries (all deferred): Plotly basic bundle, Anime.js and three.js. The maths still runs if any of them fails to load. -->
+  <script defer src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#summary">Skip to the verdict</a>
+  <noscript><div class="boot-warn">This platform needs JavaScript. Enable it and reload.</div></noscript>
+  <script>
+    // ES modules are blocked by browsers on file:// — tell the user how to start the tiny local server instead.
+    if (location.protocol === 'file:') {
+      document.write('<div class="boot-warn"><b>Open this page through the local server, not by double-clicking the file.</b> ' +
+        'In a terminal inside this folder run <code>python serve.py</code> and open <code>http://localhost:8080</code>.</div>');
+    }
+  </script>
+
+  <!-- living backdrop: CSS aurora underneath, three.js star-dust above it -->
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <defs><linearGradient id="gold-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e29a"/><stop offset=".55" stop-color="#e2b94f"/><stop offset="1" stop-color="#a9812a"/></linearGradient></defs>
+        <circle class="crest-ring" cx="20" cy="20" r="18.2" fill="none" stroke="url(#gold-g)" stroke-width="1.2"/>
+        <path class="crest-crown" d="M9 27 L11 14 L16.5 20 L20 10 L23.5 20 L29 14 L31 27 Z" fill="rgba(226,185,79,.14)" stroke="url(#gold-g)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path class="crest-base" d="M9.5 30 H30.5" stroke="url(#gold-g)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="11" cy="13" r="1.5" fill="#f8e29a"/><circle cx="20" cy="9" r="1.7" fill="#f8e29a"/><circle cx="29" cy="13" r="1.5" fill="#f8e29a"/>
+      </svg>
+      <div class="brand-t"><b>Sovereign Foundation</b><span>IIT Mandi · CE 402 · House of Group 7 · λ = 1.07 · The Scholars’ Hostel, G+3</span></div>
+    </div>
+    <div class="preset">
+      <label for="preset">Choose thy borehole</label>
+      <select id="preset" class="sel"></select>
+      <button id="btn-reset" class="btn ghost" type="button" title="Restore the verified data of the current borehole" aria-label="Restore">↺<span class="bt"> Restore</span></button>
+      <button id="btn-export" class="btn ghost" type="button" title="Inscribe the whole state into a JSON scroll" aria-label="Inscribe">⇩<span class="bt"> Inscribe</span></button>
+      <label class="btn ghost file" title="Summon a previously inscribed JSON scroll" aria-label="Summon">⇧<span class="bt"> Summon</span><input id="file-import" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#summary">The Verdict</a><a href="#p1">The Realm</a><a href="#p2">The Assay</a><a href="#p3">The Might</a>
+      <a href="#p4">The Reach</a><a href="#p5">The Reign</a><a href="#verify">The Seal</a><a href="#method">The Annals</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="summary" class="hero">
+      <div class="hero-grid">
+        <div class="hero-t">
+          <p class="eyebrow" data-intro><span class="gem"></span>By decree of IS 6403 · SI units (kN · kPa · m · mm · kN/m³)</p>
+          <h1 class="hero-title" aria-label="Sovereign Foundation"><span class="split">Sovereign</span> <span class="split gold-text">Foundation</span></h1>
+          <p class="hero-tag" data-intro>A royal audit of the isolated footing — its bearing might and the long reign of its settlement.</p>
+          <p class="hero-sub" data-intro><span id="site-chip" class="mono"></span></p>
+          <p class="hero-case mono" id="hero-case" data-intro></p>
+          <div class="seals" data-intro><span>IS 6403:1981</span><span>IS 2131:1981</span><span>IS 1904:1986</span><span>IS 1498:1970</span></div>
+        </div>
+        <div class="hero-3d" id="hero3d" aria-hidden="true">
+          <div class="hero-3d-hint"><span>drag to turn the throne</span></div>
+        </div>
+      </div>
+      <div class="stats hero-stats" id="hero-stats" data-stagger></div>
+      <p class="hero-note" data-intro>Every figure in this court is yours to command — amend a stratum, the water table, an SPT reading, a shear point, the footing or its load, and every verdict is rewritten at once. Choosing a preset summons the verified House of Group 7 data; touching anything crowns the selector <b>Custom</b>.</p>
+    </section>
+
+    <section id="p1" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip">I</span><div><h2>The Realm Beneath</h2><p>Soil profile &amp; groundwater · layered strata · measured (Oct) vs design (Aug) water table · effective-stress profile · graphic bore log</p></div><span class="stds">IS 1498 · IS 2131</span><i class="rule"></i></div>
+      <div class="sec-body" id="mount-p1"></div>
+    </section>
+
+    <section id="p2" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip">II</span><div><h2>The Royal Assay</h2><p>Parameter tools · SPT overburden &amp; dilatancy corrections (Measured WT) · direct-shear regression · clay laboratory helpers</p></div><span class="stds">IS 2131 · IS 2720</span><i class="rule"></i></div>
+      <div class="sec-body" id="mount-p2"></div>
+    </section>
+
+    <section id="p3" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip">III</span><div><h2>The Might of the Foundation</h2><p>Bearing capacity · IS 6403:1981 general / local / interpolated shear · shape, depth, inclination factors · W′ · effective area for eccentricity</p></div><span class="stds">IS 6403:1981</span><i class="rule"></i></div>
+      <div class="sec-body" id="mount-p3"></div>
+    </section>
+
+    <section id="p4" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip">IV</span><div><h2>The Reach of Stress</h2><p>Stress increase with depth · Boussinesq–Newmark corner &amp; four-corner centre superposition · 2:1 method · CSV export</p></div><span class="stds">Boussinesq 1885 · Newmark 1935</span><i class="rule"></i></div>
+      <div class="sec-body" id="mount-p4"></div>
+    </section>
+
+    <section id="p5" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip">V</span><div><h2>The Long Reign</h2><p>Settlement &amp; serviceability · Schmertmann granular settlement · 1-D clay consolidation (NC / OC) · time–settlement · IS 1904 verdict</p></div><span class="stds">IS 1904:1986 · Schmertmann 1978 · Terzaghi 1943</span><i class="rule"></i></div>
+      <div class="sec-body" id="mount-p5"></div>
+    </section>
+
+    <section id="verify" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip ok">✦</span><div><h2>The Court’s Seal</h2><p>Benchmark self-check · the maths engine against the numbers printed in the Phase 1–4 PDFs</p></div><span id="bench-badge"></span><i class="rule"></i></div>
+      <div class="card">
+        <div class="card-head"><h3>Proof against the royal ledgers</h3><button id="btn-rerun" class="btn ghost" type="button">↻ Re-affirm</button></div>
+        <div id="bench-body"></div>
+      </div>
+    </section>
+
+    <section id="method" class="mod" data-reveal>
+      <div class="sec-head"><span class="chip">§</span><div><h2>The Annals</h2><p>Equation sources &amp; notes · every equation in the code carries a clause / textbook comment — summary</p></div><i class="rule"></i></div>
+      <div class="card">
+        <div class="tbl-wrap"><table class="tbl mono-tbl"><thead><tr><th>Module</th><th>Equation</th><th>Source</th></tr></thead><tbody>
+          <tr><td>P1</td><td>σ′v = Σγ·Δz − γw·(z − z<sub>w</sub>) (γ<sub>moist</sub> above, γ<sub>sat</sub> below WT)</td><td>Terzaghi effective-stress principle · Blueprint §4.1</td></tr>
+          <tr><td>P2</td><td>C<sub>N</sub> = 0.77·log₁₀(2000/σ′v0) ≤ 2.0, N′ = C<sub>N</sub>·N</td><td>IS 2131:1981 Cl. 3.6.1 / Fig. 1 (rev. Cl. 5.6.3) · Peck et al. (1974)</td></tr>
+          <tr><td>P2</td><td>N″ = 15 + 0.5(N′ − 15), N′ &gt; 15, fine sand/silt below measured WT</td><td>IS 2131:1981 Cl. 3.6.2 (rev. Cl. 5.6.4)</td></tr>
+          <tr><td>P2</td><td>τf = c′ + σn·tanφ′ (ordinary least squares); c<sub>u</sub> = Δσf/2; C<sub>c</sub> = Δe/Δlog σ′</td><td>Coulomb · IS 2720 (Pt 11, 13, 15) · Terzaghi 1943</td></tr>
+          <tr><td>P3</td><td>q<sub>nu</sub> = cN<sub>c</sub>s<sub>c</sub>d<sub>c</sub>i<sub>c</sub> + q(N<sub>q</sub>−1)s<sub>q</sub>d<sub>q</sub>i<sub>q</sub> + ½BγN<sub>γ</sub>s<sub>γ</sub>d<sub>γ</sub>i<sub>γ</sub>W′</td><td>IS 6403:1981 Cl. 5.1.2</td></tr>
+          <tr><td>P3</td><td>N<sub>q</sub> = e<sup>π tanφ</sup>tan²(45°+φ/2), N<sub>c</sub> = (N<sub>q</sub>−1)cotφ, N<sub>γ</sub> = 2(N<sub>q</sub>+1)tanφ</td><td>IS 6403:1981 Table 1 (Prandtl · Reissner · Vesic)</td></tr>
+          <tr><td>P3</td><td>Shape (Table 2) · depth d<sub>q</sub> = d<sub>γ</sub> = 1 + 0.1(D<sub>f</sub>/B)tan(45°+φ/2) · i<sub>c</sub> = i<sub>q</sub> = (1−α/90)², i<sub>γ</sub> = (1−α/φ)² · W′ by WT depth</td><td>IS 6403:1981 Cl. 5.1.2.1 – 5.1.2.4</td></tr>
+          <tr><td>P3</td><td>Local shear: tanφm = ⅔tanφ, c<sub>m</sub> = ⅔c; q<sub>nu</sub> interpolated between local and general for 29° &lt; φ′ &lt; 36°</td><td>IS 6403:1981 Cl. 5.1.1(b), Cl. 5.2.1.1 / Table 3 · Blueprint §5.4</td></tr>
+          <tr><td>P3</td><td>L′ = L − 2e<sub>L</sub>, B′ = B − 2e<sub>B</sub>, A′ = B′L′; q<sub>ns</sub> = q<sub>nu</sub>/FS</td><td>IS 6403:1981 Cl. 5.0.1 · Meyerhof (1953)</td></tr>
+          <tr><td>P4</td><td>Δσz = q·Ic(m,n); centre = 4·Ic(B/2z, L/2z); 2:1: q·BL/((B+z)(L+z))</td><td>Boussinesq (1885) · Newmark (1935) · Terzaghi &amp; Peck</td></tr>
+          <tr><td>P5</td><td>S<sub>e</sub> = C₁C₂Δq·Σ(I<sub>z</sub>/E<sub>s</sub>)Δz; C₁ = 1−0.5σ′v0/Δq ≥ 0.5; C₂ = 1+0.2·log₁₀(t/0.1)</td><td>Schmertmann, Hartman &amp; Brown (1978)</td></tr>
+          <tr><td>P5</td><td>ΔS<sub>c</sub> = [C<sub>c</sub> or C<sub>r</sub>]·ΔH/(1+e₀)·log₁₀[(σ′v0+Δσz)/σ′v0], OC Case 2 split at σ′p</td><td>Terzaghi (1943)</td></tr>
+          <tr><td>P5</td><td>t = T<sub>v</sub>H<sub>d</sub>²/c<sub>v</sub>; T<sub>50</sub> = 0.197, T<sub>90</sub> = 0.848; H<sub>d</sub> = H/2 (double) or H (single)</td><td>Terzaghi (1943)</td></tr>
+          <tr><td>P5</td><td>S ≤ S<sub>max</sub>, δ ≤ coef·L, β ≤ 1/n (RC isolated: 50/75 mm, 0.0015L, 1/666)</td><td>IS 1904:1986 Cl. 16.3.4–16.3.5, Table 1</td></tr>
+        </tbody></table></div>
+        <ul class="notes">
+          <li><b>Phase 3 Table 2.3 typos corrected.</b> BH-1 Interior: q<sub>ns</sub> = 114.1 kPa, net P/A′ = 107.4 kPa. BH-3 Edge: q<sub>ns</sub> = 62.9 kPa, net P/A′ = 60.7 kPa. Both are computed live above (and asserted in the self-check).</li>
+          <li><b>Net applied pressure.</b> Following Phase 3, net P/A′ is the column load over the effective area (footing + backfill weight ≈ weight of soil removed); an optional “extra net pressure” input corrects for any imbalance.</li>
+          <li><b>Local vs general shear.</b> The Blueprint cites IS 6403 Cl. 5.1.2.3 for the 29°–36° interpolation; in the standard’s text, Cl. 5.1.2.3 is the inclination factor and the local/general logic sits in Cl. 5.1.1(b) and Cl. 5.2.1.1 (Table 3). The code comments cite the latter.</li>
+          <li><b>Code editions.</b> The calculations follow IS 2131:1981 and IS 1904:1986 as adopted in the Blueprint. The later revisions (IS 2131 rev. Cl. 5.6.3 adds a +0.30 m depth offset and C<sub>N</sub> ≥ 0.40; IS 1904:2021 lists 125 mm for RC raft on plastic clay) can be reproduced through the inputs.</li>
+          <li><b>Data traps handled.</b> Cobble-strike N = 22 at 9.0 m (BH-1) is flagged <i>Discard</i>; unsoaked SM cohesion (6.87 kPa, suction) is not adopted; SPT overburden uses the <i>measured</i> Oct WT while bearing &amp; settlement use the <i>design</i> Aug WT.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Forged at the School of Civil &amp; Environmental Engineering, IIT Mandi · House of Group 7</span>
+    <span class="mono">HTML5 · CSS3 · ES modules · three.js · Anime.js · Plotly basic — no build step</span>
+  </footer>
+</body>
+</html>

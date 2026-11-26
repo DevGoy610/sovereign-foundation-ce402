@@ -1,0 +1,12 @@
+{
+  "name": "ce402-group7-foundation-platform",
+  "version": "1.0.0",
+  "description": "CE 402 Group 7 (lambda = 1.07) shallow-foundation design platform - client-side HTML5/CSS3/ES-module app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python serve.py",
+    "start:node": "npx --yes http-server . -p 8080 -c-1 -o",
+    "test": "node tests/benchmarks.mjs"
+  }
+}
