@@ -3,13 +3,13 @@
 Each member adds or edits **their own row** below in a commit made from their own GitHub account,
 so that the repository history shows a commit from every member.
 
-| Member | Roll no. | What I worked on |
-|---|---|---|
-| Harshit Rawat | B24079 | |
-| Dilip Prajapat | B24072 | |
-| Ashish Kumar | B24064 | |
-| Devansh Goyal | B24070 | |
-| Ansuman Panda | B24061 | |
+| Member | Roll no. | GitHub | What I worked on |
+|---|---|---|---|
+| Devansh Goyal | B24070 | [@DevGoy610](https://github.com/DevGoy610) | |
+| Harshit Rawat | B24079 | [@fallEnGod-soul](https://github.com/fallEnGod-soul) | |
+| Dilip Prajapat | B24072 | [@dilip-prajapat-001](https://github.com/dilip-prajapat-001) | |
+| Ashish Kumar | B24064 | [@ashish-not-your-avg-coder-below-avg](https://github.com/ashish-not-your-avg-coder-below-avg) | |
+| Ansuman Panda | B24061 | [@Ansuman11055](https://github.com/Ansuman11055) | |
 
 ## Suggested split of the work
 
