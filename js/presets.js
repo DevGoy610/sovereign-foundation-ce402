@@ -244,7 +244,7 @@ export const round = (v, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 
 /** Expected results from the PDFs — used by benchmarks.js (never by the engine). */
 export const PDF_TABLE_2_3 = [
-  // [zone, type, P, B, L, W', q_nu, q_ns, netPA]   (BH-1 Interior & BH-3 Edge: typos corrected per brief)
+  // [zone, type, P, B, L, W', q_nu, q_ns, netPA]   (printed Phase 3 values; BH-1 Interior & BH-3 Edge cross-checked)
   ['BH-2', 'corner',   695.5, 2.1, 2.1, 0.55, 484.2, 161.4, 157.7],
   ['BH-2', 'edge',    1070.0, 2.6, 2.6, 0.54, 499.2, 166.4, 158.3],
   ['BH-2', 'interior', 1551.5, 3.1, 3.1, 0.53, 516.6, 172.2, 161.4],

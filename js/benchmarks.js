@@ -75,9 +75,9 @@ export function runBenchmarks() {
       const s = caseState(zone, type, B, L);
       const bb = computeBearing(s.site, s.footing);
       const lab = `Table 2.3 · ${zone} ${type} ${B}×${L}`;
-      out.push(chk('P3 · Phase 3 Table 2.3 (typos corrected)', `${lab} — q_nu`, qnu, bb.qnu, 0.2, 'kPa', 1));
-      out.push(chk('P3 · Phase 3 Table 2.3 (typos corrected)', `${lab} — q_ns`, qns, bb.qns, 0.1, 'kPa', 1));
-      out.push(chk('P3 · Phase 3 Table 2.3 (typos corrected)', `${lab} — Net P/A′`, net, bb.applied, 0.1, 'kPa', 1));
+      out.push(chk('P3 · Phase 3 Table 2.3 (cross-checked)', `${lab} — q_nu`, qnu, bb.qnu, 0.2, 'kPa', 1));
+      out.push(chk('P3 · Phase 3 Table 2.3 (cross-checked)', `${lab} — q_ns`, qns, bb.qns, 0.1, 'kPa', 1));
+      out.push(chk('P3 · Phase 3 Table 2.3 (cross-checked)', `${lab} — Net P/A′`, net, bb.applied, 0.1, 'kPa', 1));
     }
   }
 
