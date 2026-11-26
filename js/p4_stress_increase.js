@@ -10,7 +10,7 @@ import { h, field, numInput, selectInput, checkInput, table, stat, fmt, plot, th
 const PI = Math.PI;
 
 /**
- * Newmark/Fadum influence factor Ic(m, n) for the vertical stress under ONE CORNER of a
+ * Newmark influence factor Ic(m, n) for the vertical stress under ONE CORNER of a
  * uniformly loaded rectangle (m = B/z, n = L/z):  Δσz = q·Ic.
  * Boussinesq (1885) integrated by Newmark (1935):
  *   Ic = 1/(4π)·[ 2mn√(m²+n²+1)/(m²+n²+m²n²+1) · (m²+n²+2)/(m²+n²+1) + atan2(2mn√(m²+n²+1), m²+n²−m²n²+1) ]
@@ -43,7 +43,7 @@ export function rectFactor(B, L, z, px = 0, py = 0) {
 
 /** Infinite strip of width B, point at horizontal offset x from the centre-line.
  *  Δσz/q = (1/π)·[(θ1 − θ2) + sinθ1·cosθ1 − sinθ2·cosθ2],  θ1 = atan((x+B/2)/z), θ2 = atan((x−B/2)/z)
- *  (Boussinesq line-load integration; Terzaghi/Poulos & Davis). */
+ *  (Boussinesq line-load integration). */
 export function stripFactor(B, z, x = 0) {
   if (z <= 1e-9) return Math.abs(x) < B / 2 ? 1 : Math.abs(x) === B / 2 ? 0.5 : 0;
   const t1 = Math.atan((x + B / 2) / z), t2 = Math.atan((x - B / 2) / z);
@@ -70,7 +70,7 @@ export function circleFactor(D, z, x = 0) {
   return s;
 }
 
-/** 2:1 approximate method (load spread at 1H:2V):  Δσz = q·B·L / ((B+z)(L+z)).  Terzaghi & Peck (1967), Soil Mechanics in Engineering Practice. */
+/** 2:1 approximate method (load spread at 1H:2V):  Δσz = q·B·L / ((B+z)(L+z)).  Standard approximate 2:1 method. */
 export function approx21Factor(shape, B, L, z) {
   if (shape === 'strip') return B / (B + z);
   if (shape === 'circle') return (B * B) / ((B + z) * (B + z));

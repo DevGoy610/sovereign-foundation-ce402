@@ -163,7 +163,7 @@ export function degreeU(Tv) {
 }
 const PI_2 = Math.PI / 2;
 
-/** t = Tv·Hd²/cv ;  t50 (Tv = 0.197) and t90 (Tv = 0.848).   Terzaghi (1943); IS 2720 (Part 15). */
+/** t = Tv·Hd²/cv ;  t50 (Tv = 0.197) and t90 (Tv = 0.848).   Terzaghi (1943). */
 export function timeParams(H, cv, drainage) {
   const Hd = drainage === 'single' ? H : H / 2;           // double drainage: Hd = H/2 (SP above, GW gravel below)
   return { Hd, t50: Tv50 * Hd * Hd / cv, t90: Tv90 * Hd * Hd / cv, Hd2: Hd * Hd };

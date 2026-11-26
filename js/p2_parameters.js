@@ -26,7 +26,7 @@ export function peckCN(sigmaEff, { cnMax = 2.0, cnMin = 0.4, pa = 100 } = {}) {
 }
 
 /** Dilatancy correction for fine sand/silt below the water table when N' > 15.
- *  N'' = 15 + 0.5·(N' − 15)       IS 2131:1981 Cl. 3.6.2 (= IS 2131 rev. Cl. 5.6.4); Terzaghi & Peck (1948) */
+ *  N'' = 15 + 0.5·(N' − 15)       IS 2131:1981 Cl. 3.6.2 (= IS 2131 rev. Cl. 5.6.4) */
 export const dilatancyCorrection = (Np) => 15 + 0.5 * (Np - 15);
 
 /**
@@ -78,7 +78,7 @@ export function olsLine(xs, ys) {
   return { n, slope, intercept, r2 };
 }
 
-/** Mohr–Coulomb fit of direct-shear peak data:  τf = c' + σn·tanφ'   (Coulomb 1776; IS 2720 Part 13). */
+/** Mohr–Coulomb fit of direct-shear peak data:  τf = c' + σn·tanφ'   (Mohr–Coulomb criterion). */
 export function fitDirectShear(points, adoptC0 = false) {
   const pts = points.filter((p) => Number.isFinite(p.sn) && Number.isFinite(p.tau));
   const f = olsLine(pts.map((p) => p.sn), pts.map((p) => p.tau));
@@ -86,7 +86,7 @@ export function fitDirectShear(points, adoptC0 = false) {
   return { n: pts.length, tanPhi: f.slope, phi, c: f.intercept, r2: f.r2, adoptC: adoptC0 ? 0 : f.intercept, pts };
 }
 
-/** UU triaxial: c_u = Δσf,avg / 2   (φu = 0 analysis; IS 2720 Part 11). */
+/** UU triaxial: c_u = Δσf,avg / 2   (φu = 0 analysis; Terzaghi 1943). */
 export function uuStrength(points) {
   const v = points.map((p) => p.dsf).filter(Number.isFinite);
   const avg = v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN;
@@ -228,7 +228,7 @@ export function init(ctx, root) {
             field('Sample mid-depth', numInput(oed, 'depth', { step: 0.05, min: 0, onInput: touch }), 'm bgl'),
             field('Initial void ratio e₀', numInput(oed, 'e0', { step: 0.001, min: 0.01, onInput: touch }), '–'),
             field('Liquid limit LL', numInput(oed, 'LL', { step: 0.5, min: 0, onInput: touch }), '%'),
-            field("Casagrande σ′p (from e–log p)", numInput(oed, 'sigmaP', { step: 1, min: 0, onInput: touch }), 'kPa')),
+            field("Preconsolidation σ′p (from e–log p)", numInput(oed, 'sigmaP', { step: 1, min: 0, onInput: touch }), 'kPa')),
           table({ head: ['p (kg/cm²)', 'Stage', 'e (–)', 'cv (cm²/s)', 'p (kPa)', 'cv (m²/yr)', ''], rows: oed.rows.map((r, i) => ({ cells: [
             numInput(r, 'p', { step: 0.05, min: 0.001, onInput: touch }),
             selectInput(r, 'stage', [['Loading', 'Loading'], ['Unloading', 'Unloading']], { onInput: struct }),

@@ -2,7 +2,7 @@
 // p3_bearing_capacity.js — Module P3: IS 6403:1981 bearing capacity
 //   strip / square / rectangular / circular footings, general & local shear with
 //   linear interpolation (29°–36°), shape / depth / inclination factors,
-//   water-table factor W' (design WT), Meyerhof effective area B'×L' for eccentric loads.
+//   water-table factor W' (design WT), effective area B'×L' for eccentric loads (IS 6403 Cl. 5.0.1).
 // Units: kN, kPa, m, kN/m³, degrees.
 // ============================================================================
 import { h, field, numInput, selectInput, checkInput, table, stat, badge, fmt, plot, theme } from './ui.js';
@@ -15,16 +15,16 @@ const tanD = (d) => Math.tan(d * D2R);
 // ------------------------------------------------------------------ factors
 /**
  * Bearing capacity factors (general shear).  IS 6403:1981 Table 1 (Cl. 5.1.1).
- *   Nq = e^(π tanφ)·tan²(45° + φ/2)        Reissner (1924) / Prandtl (1921)
- *   Nc = (Nq − 1)·cotφ                      Prandtl (1921);  φ = 0 → Nc = π + 2 = 5.14
- *   Nγ = 2(Nq + 1)·tanφ                     Vesic (1973) — the Nγ tabulated in IS 6403:1981 Table 1
+ *   Nq = e^(π tanφ)·tan²(45° + φ/2)        IS 6403:1981 Table 1
+ *   Nc = (Nq − 1)·cotφ                      IS 6403:1981 Table 1;  φ = 0 → Nc = π + 2 = 5.14
+ *   Nγ = 2(Nq + 1)·tanφ                     IS 6403:1981 Table 1
  * Check: φ = 30° → Nc 30.14, Nq 18.40, Nγ 22.40;  φ = 35° → 46.12 / 33.30 / 48.03 (IS 6403 Table 1).
  */
 export function bearingFactors(phi) {
   if (phi < 1e-6) return { Nc: Math.PI + 2, Nq: 1, Ng: 0 };
   const Nq = Math.exp(Math.PI * tanD(phi)) * tanD(45 + phi / 2) ** 2;     // IS 6403:1981 Table 1
   const Nc = (Nq - 1) / tanD(phi);                                          // IS 6403:1981 Table 1
-  const Ng = 2 * (Nq + 1) * tanD(phi);                                      // IS 6403:1981 Table 1 (Vesic 1973)
+  const Ng = 2 * (Nq + 1) * tanD(phi);                                      // IS 6403:1981 Table 1
   return { Nc, Nq, Ng };
 }
 
@@ -68,7 +68,7 @@ export function waterFactor(wtDepth, Df, B) {
 
 // ----------------------------------------------------------- effective area
 /**
- * Effective footing dimensions for eccentric loading.  IS 6403:1981 Cl. 5.0.1 (Meyerhof 1953):
+ * Effective footing dimensions for eccentric loading.  IS 6403:1981 Cl. 5.0.1:
  *   e = M/P ;  L' = L − 2e_L ;  B' = B − 2e_B ;  A' = B'·L'     (single or double eccentricity)
  */
 export function effectiveDims({ shape, B, L, P, ML = 0, MB = 0 }) {
@@ -316,7 +316,7 @@ export function init(ctx, root) {
     // side cards
     const hasCircle = d.kind === 'circle';
     sideCol.replaceChildren(
-      h('div', { class: 'card' }, h('h3', null, 'Effective area (Meyerhof) · IS 6403 Cl. 5.0.1'),
+      h('div', { class: 'card' }, h('h3', null, 'Effective area · IS 6403 Cl. 5.0.1'),
         table({ head: ['Quantity', 'Value', 'Unit'], rows: [
           [h('span', { html: 'e<sub>L</sub> = M<sub>L</sub>/P' }), fmt(d.eL, 4), 'm'], [h('span', { html: 'e<sub>B</sub> = M<sub>B</sub>/P' }), fmt(d.eB, 4), 'm'],
           [h('span', { html: 'B′ = B − 2e<sub>B</sub>' }), fmt(d.Bp, 3), 'm'], [h('span', { html: "L′ = L − 2e<sub>L</sub>" }), wrap(d.Lp), 'm'],

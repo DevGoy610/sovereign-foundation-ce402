@@ -7,6 +7,20 @@ a three.js hero model and star-dust backdrop (`js/scene3d.js`), Anime.js choreog
 CDN libraries (all `defer`): Plotly *basic* bundle, Anime.js, three.js r128; fonts from Google Fonts (Cinzel, Cormorant Garamond, Inter, JetBrains Mono).
 Without internet the maths and tables still work — only charts, 3-D and motion fall back.
 
+**Live site:** <https://sovereign-foundation-ce402.vercel.app> (no installation needed).
+
+## Team (Group 7)
+
+| Member | Roll no. |
+|---|---|
+| Harshit Rawat | B24079 |
+| Dilip Prajapat | B24072 |
+| Ashish Kumar | B24064 |
+| Devansh Goyal | B24070 |
+| Ansuman Panda | B24061 |
+
+Each member adds their own line to [CONTRIBUTORS.md](CONTRIBUTORS.md) in a commit from their own GitHub account.
+
 ## Run locally
 
 ES modules cannot load from `file://`, so serve the folder (one line, run inside this folder):
